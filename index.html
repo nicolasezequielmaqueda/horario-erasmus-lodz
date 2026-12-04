@@ -342,10 +342,9 @@ const ATTENDANCE = {
   },
   TSN: { components: { Laboratory: { level: 'mandatory', note: 'Todos los laboratorios son obligatorios' } } },
   NT:  { components: { Laboratory: { note: 'Obligatorio en las sesiones de entrega de assignments (examen oral)' } } },
-  AI:  { level: 'optional', note: 'No hay lista de asistencia: solo cuentan las 3 tareas' },
+  AI:  { level: 'skip', note: 'Asignatura terminada: las 3 tareas están entregadas' },
   MOB: {
     components: {
-      Lecture: { note: 'Kahoot al final de cada clase: cuenta para el examen' },
       Project: { note: 'Obligatorio en las entregas de milestones y en la defensa individual' },
     },
   },
@@ -356,43 +355,38 @@ const ATTENDANCE = {
 const ASSESSMENTS = [
   // Internet of Things
   { subject: 'IOT', type: 'Lecture', kind: 'charla', title: 'Charla sobre iOS · si vas te quitan la Task 8', date: '2026-11-09', note: 'Sustituye a la clase de teoría (el lunes sigue horario de miércoles)' },
-  { subject: 'IOT', type: 'Laboratory', kind: 'entrega', title: 'Exercise grade 1 · ejercicios 1–4', date: '2026-12-02', weight: '35 %', basis: 'Lab de la semana que viene (confirmado)' },
+  { subject: 'IOT', type: 'Laboratory', kind: 'entrega', title: 'Exercise grade 1 · ejercicios 1–4', date: '2026-12-02', weight: '35 %', note: 'Entregado y defendido' },
   { subject: 'IOT', type: 'Laboratory', kind: 'entrega', title: 'Exercise grade 2 · ejercicios 5–8', date: '2027-01-27', estimated: true, weight: '35 %', basis: 'Último lab del semestre' },
   { subject: 'IOT', type: 'Lecture', kind: 'examen', title: 'Examen final', date: '2027-01-27', weight: '30 %', basis: 'Última semana de la asignatura' },
   // Telecommunication Systems and Networks
-  { subject: 'TSN', kind: 'entrega', title: 'Trabajo 1 · Łukasz Januszkiewicz', date: '2027-02-02', estimated: true, basis: 'Hay que entregar los dos trabajos antes del final test' },
-  { subject: 'TSN', kind: 'entrega', title: 'Trabajo 2 · Piotr Korbel', date: '2027-02-02', estimated: true, basis: 'Hay que entregar los dos trabajos antes del final test' },
-  { subject: 'TSN', kind: 'examen', title: 'Final test · quiz online en Wikamp', date: '2027-02-03', until: '2027-02-04', estimated: true, note: 'Un solo intento', basis: 'El curso pasado: 3 feb, abierto hasta el 4 feb a las 15:00' },
+  { subject: 'TSN', type: 'Laboratory', kind: 'entrega', title: 'Trabajo 1 · Łukasz Januszkiewicz', date: '2027-01-22', estimated: true, basis: 'Antes del examen: último lab' },
+  { subject: 'TSN', type: 'Laboratory', kind: 'entrega', title: 'Trabajo 2 · Piotr Korbel', date: '2027-01-22', estimated: true, basis: 'Antes del examen: último lab' },
+  { subject: 'TSN', kind: 'examen', title: 'Final test · quiz online en Wikamp', date: '2027-01-25', until: '2027-01-29', note: 'Un solo intento · día exacto por confirmar', basis: 'El profesor: los Erasmus, la última semana de enero' },
   // Artificial Intelligence and Expert Systems (sin examen)
   { subject: 'AI', type: 'Lecture', kind: 'entrega', title: 'Tarea 1', date: '2026-10-28', weight: '1/3', note: 'Subir a Wikamp y responder preguntas en clase', basis: 'Si no respondes ese día, máximo 3,0' },
   { subject: 'AI', type: 'Lecture', kind: 'entrega', title: 'Tarea 2', date: '2026-11-09', weight: '1/3', note: 'Subir a Wikamp y responder preguntas en clase', basis: 'Si no respondes ese día, máximo 3,0' },
-  { subject: 'AI', type: 'Lecture', kind: 'entrega', title: 'Tarea 3 · última', date: '2026-11-25', weight: '1/3', note: 'Subir a Wikamp y responder preguntas en clase · con esta se acaba la asignatura', basis: 'Si no respondes ese día, máximo 3,0' },
+  { subject: 'AI', type: 'Lecture', kind: 'entrega', title: 'Tarea 3 · última', date: '2026-11-25', weight: '1/3', note: 'Subir a Wikamp y responder preguntas en clase', basis: 'Si no respondes ese día, máximo 3,0' },
   // Introduction to Mobile Systems (reunión de proyecto N = N.º viernes desde el 2 oct)
-  ...['2026-10-05', '2026-10-12', '2026-10-19', '2026-10-26', '2026-11-02', '2026-11-16', '2026-11-23', '2026-11-30', '2026-12-07'].map((date, i) => (
-    { subject: 'MOB', type: 'Lecture', kind: 'kahoot', title: `Kahoot K${i + 1}`, date, note: '10 preguntas · ≥ 5/10 para aprobar el módulo', basis: `Al final de la teoría ${i + 1}` })),
   { subject: 'MOB', type: 'Project', kind: 'milestone', title: 'M1 · Problem and Prototype', date: '2026-10-23', weight: '15 pts', note: 'Problema, evidencias o supuestos, tres user stories, criterios de aceptación, prototipo y app inicial', basis: 'Reunión de proyecto 4' },
   { subject: 'MOB', type: 'Project', kind: 'milestone', title: 'M2 · Working MVP', date: '2026-11-27', weight: '25 pts', note: 'Una tarea completa funcionando, datos persistentes, red, manejo offline/errores y una capacidad móvil justificada', basis: 'Reunión de proyecto 9' },
-  { subject: 'MOB', type: 'Lecture', kind: 'examen', title: 'Examen final · recuperar o mejorar Kahoots', date: '2026-12-14', weight: '50 %', note: 'Si apruebas los 9 Kahoots no hace falta el examen escrito', basis: 'Teoría 10' },
+  { subject: 'MOB', type: 'Lecture', kind: 'examen', title: 'Examen final', date: '2026-12-14', weight: '50 %', note: 'Vía examen final completo (sin Kahoots)', basis: 'Teoría 10' },
   { subject: 'MOB', type: 'Project', kind: 'defensa', title: 'Contribución individual y defensa del código', date: '2026-12-11', until: '2027-01-29', weight: '20 pts', note: 'Tu contribución, un pequeño análisis o cambio de código y una decisión justificada, sin IA', basis: 'Reuniones de proyecto 11–15' },
   { subject: 'MOB', type: 'Project', kind: 'milestone', title: 'M3 · Final App and Evidence', date: '2027-01-29', weight: '40 pts', note: 'App estable, tests, observaciones de usabilidad, mejoras, documentación, ZIP del código y demo', basis: 'Reunión de proyecto 15' },
   // Network Technologies ("Nth week of classes" = N.ª sesión de lab)
   { subject: 'NT', type: 'Laboratory', kind: 'entrega', title: 'Assignment 1 · Presentation and Application Layers', date: '2026-11-16', basis: '6.ª sesión de lab' },
   { subject: 'NT', type: 'Laboratory', kind: 'entrega', title: 'Assignment 2 · Network and Transport Layers', date: '2026-11-30', basis: '8.ª sesión de lab (confirmado: no es esta semana)' },
-  { subject: 'NT', type: 'Laboratory', kind: 'entrega', title: 'Assignment 3 · Network Layer', date: '2026-12-07', estimated: true, basis: 'Siguiente sesión de lab tras el A2' },
+  { subject: 'NT', type: 'Laboratory', kind: 'entrega', title: 'Assignment 3 · Network Layer', date: '2026-12-07', basis: 'Confirmado: lunes 7 dic' },
   { subject: 'NT', type: 'Laboratory', kind: 'entrega', title: 'Assignment 4 · Data Link Layer', date: '2026-12-21', estimated: true, basis: 'Desplazado una sesión, como el A2' },
   { subject: 'NT', type: 'Laboratory', kind: 'entrega', title: 'Assignment 5 · Protocols', date: '2027-01-18', estimated: true, basis: 'Desplazado una sesión, como el A2' },
   { subject: 'NT', type: 'Lecture', kind: 'examen', title: 'Examen escrito', date: '2027-01-29', estimated: true, basis: 'Al final de la teoría: última clase' },
   // Project Management
-  { subject: 'PM', kind: 'examen', title: 'Examen único · online', date: '2026-11-25', note: 'A cualquier hora del día' },
-  ...['2026-11-27', '2026-12-04', '2026-12-11', '2026-12-18', '2027-01-15', '2027-01-22', '2027-01-29'].map((date) => (
-    { subject: 'PM', kind: 'entrega', title: 'Tarea semanal', date, estimated: true, basis: 'Suele haber tarea todos los viernes' })),
+  { subject: 'PM', kind: 'examen', title: 'Examen único · online', date: '2026-11-25', note: 'Hecho' },
   // Human Computer Interaction
   { subject: 'HCI', kind: 'entrega', title: 'Reporte final', date: '2027-01-26', estimated: true, basis: 'Fecha aún sin publicar: puesta en la última clase' },
 ];
 
 /* Avisos con acción pendiente (se pueden marcar como hechos) */
 const NOTICES = [
-  { id: 'ai-lichy', subject: 'AI', title: 'Escribe a Krzysztof Lichy para concertar la revisión de las tareas', text: 'Tu lab de AI es el viernes y vas por la vía estándar (máx. 4,0): el grupo del viernes tiene que acordar con él por email cuándo revisar los proyectos.' },
 ];
 
 /* Cómo se evalúa cada asignatura. parts: [componente, peso, mínimo] */
@@ -400,35 +394,33 @@ const GRADING = {
   IOT: {
     formula: 'Final = 70 % laboratorio + 30 % examen (última semana)',
     parts: [['Exercise grade 1 · ejercicios 1–4', '35 %', '≥ 3'], ['Exercise grade 2 · ejercicios 5–8', '35 %', '≥ 3'], ['Examen final', '30 %', '≥ 3']],
-    rules: ['Nota de laboratorio = media de Exercise grade 1 y 2 (50 % cada una).', 'Hay que aprobar (≥ 3) cada Exercise grade y el examen.'],
+    rules: ['Nota de laboratorio = media de Exercise grade 1 y 2 (50 % cada una).', 'Hay que aprobar (≥ 3) cada Exercise grade y el examen.', 'Exercise grade 1 entregado y defendido el 2 dic. El ejercicio 5 empieza el 9 dic y sigue el 16 dic.'],
   },
   TSN: {
     formula: 'Trabajo 1 + Trabajo 2 + final test · pesos sin confirmar',
     parts: [['Trabajo 1 · Łukasz Januszkiewicz', '—', '—'], ['Trabajo 2 · Piotr Korbel', '—', '—'], ['Final test · quiz online', '—', '—']],
-    rules: ['Las 4 primeras clases de lab fueron con Łukasz Januszkiewicz (la última, el 20 nov); después da clase Piotr Korbel.', 'Los dos trabajos se entregan antes del final test.', 'Final test en Wikamp con un solo intento; el curso pasado fue el 3 feb (abierto hasta el 4 a las 15:00).', 'Todos los laboratorios son obligatorios.'],
+    rules: ['Las 4 primeras clases de lab fueron con Łukasz Januszkiewicz (la última, el 20 nov); después da clase Piotr Korbel.', 'Los Erasmus hacen el final test la última semana de enero (día exacto por confirmar), en Wikamp y con un solo intento.', 'Los dos trabajos se entregan antes del examen.', 'Todos los laboratorios son obligatorios.'],
   },
   AI: {
-    formula: 'Nota = media de las tareas 1–3 · máximo 4,0',
+    formula: 'Nota = media de las tareas 1–3 · máximo 4,0 · terminada',
     parts: [['Tarea 1', '1/3', '≥ 3,0'], ['Tarea 2', '1/3', '≥ 3,0'], ['Tarea 3', '1/3', '≥ 3,0']],
     rules: [
       'Vía estándar (máx. 4,0). El 5,0 exige un proyecto aparte con el Prof. Lipiński y exime del resto.',
       'El día de entrega: subir los ficheros a Wikamp y responder preguntas en clase.',
       'Si no respondes ese día puedes hacerlo en la clase siguiente, con un máximo de 3,0 (sin penalización si la falta está justificada).',
       'No entregar antes de la segunda fecha = lab suspendido = asignatura suspendida.',
-      'Sin lista de asistencia, tests de teoría ni examen: con la Tarea 3 (25 nov) se acaba.',
+      'Sin examen: las 3 tareas están entregadas y la asignatura está terminada.',
     ],
   },
   MOB: {
     formula: 'Final = 50 % proyecto + 50 % examen · hay que aprobar los dos',
-    parts: [['M1 · Problem and Prototype', '15 pts', ''], ['M2 · Working MVP', '25 pts', ''], ['M3 · Final App and Evidence', '40 pts', ''], ['Contribución individual y defensa', '20 pts', '≥ 10'], ['Proyecto (total)', '50 %', '≥ 50/100'], ['Examen · Kahoots K1–K9', '50 %', '≥ 5/10 cada uno']],
+    parts: [['M1 · Problem and Prototype', '15 pts', ''], ['M2 · Working MVP', '25 pts', ''], ['M3 · Final App and Evidence', '40 pts', ''], ['Contribución individual y defensa', '20 pts', '≥ 10'], ['Proyecto (total)', '50 %', '≥ 50/100'], ['Examen final · 14 dic', '50 %', 'aprobar']],
     rules: [
-      'Cada teoría (1–9) acaba con un Kahoot de 10 preguntas: 1 punto por acierto, sin contar velocidad ni ranking, individual y sin IA.',
-      'Con ≥ 5/10 en los 9 módulos te convalidan el examen sin hacer el escrito. Una nota alta no compensa un módulo suspendido.',
-      'Teoría 10 (14 dic) = examen final: recuperas los módulos que falten o suspendidos y puedes mejorar los demás (se queda la nota más alta).',
+      'Vas por el examen final completo en la teoría 10 (14 dic): cubre los 9 módulos y hay que aprobar cada uno (≥ 5/10).',
       'Examen = 100 × suma de los 9 módulos / 90.',
       'Proyecto: ≥ 50/100, app con el núcleo funcionando y ≥ 10/20 en la parte individual.',
       'Las reuniones de proyecto son los viernes de tu grupo: M1 en la 4, M2 en la 9 y M3 en la 15; la defensa individual en las 11–15.',
-      'La IA se puede usar en el proyecto (revisándola y con un AI_USE.md), pero no en Kahoots, examen ni defensa.',
+      'La IA se puede usar en el proyecto (revisándola y con un AI_USE.md), pero no en el examen ni en la defensa.',
     ],
   },
   NT: {
@@ -442,8 +434,8 @@ const GRADING = {
       '−1 punto a la nota máxima por cada semana de retraso o por no estar preparado para responder.',
     ],
   },
-  PM:  { formula: 'Examen único online + tareas semanales · pesos sin confirmar', parts: [['Examen único · online', '—', ''], ['Tareas semanales', '—', '']], rules: ['Examen único el miércoles 25 nov, online y a cualquier hora del día.', 'Suele haber una tarea pequeña todos los viernes.', 'No hace falta ir a clase hasta nuevo aviso.'] },
-  HCI: { formula: 'Reporte final · fecha sin publicar', parts: [['Reporte final', '—', '']], rules: ['La fecha del reporte aún no se sabe: está puesta en la última clase como estimación.', 'Todas las clases son obligatorias (el profesor no pasa lista).'] },
+  PM:  { formula: 'Examen único online · hecho', parts: [['Examen único · online', '—', 'hecho']], rules: ['Examen hecho el 25 nov (online).', 'No hace falta ir a clase hasta nuevo aviso.'] },
+  HCI: { formula: 'Reporte final · fecha sin publicar', parts: [['Reporte final', '—', '']], rules: ['En clase se hacen tareas que alimentan el reporte final.', 'La fecha del reporte aún no se sabe: está puesta en la última clase como estimación.', 'Todas las clases son obligatorias (el profesor no pasa lista).'] },
 };
 
 /* Tabla de reconocimiento del Learning Agreement (UAH ← Łódź) */
@@ -538,7 +530,7 @@ const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', '
 const GRID_START = 8 * 60, GRID_END = 21 * 60, PPM = 1.15; // px por minuto
 const REGULAR_MIN_WEEKS = 3; // menos semanas = sesión puntual
 const STORE = 'pl-erasmus-v2';
-const KINDS = { entrega: 'Entrega', examen: 'Examen', milestone: 'Milestone', defensa: 'Defensa', revision: 'Revisión', charla: 'Charla', kahoot: 'Kahoot' };
+const KINDS = { entrega: 'Entrega', examen: 'Examen', milestone: 'Milestone', defensa: 'Defensa', revision: 'Revisión', charla: 'Charla' };
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
